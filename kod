@@ -1,0 +1,72 @@
+import java.util.Scanner;
+
+public class SimpleIteration {
+
+    // Исходная функция f(x) = x^3 - x - 2
+    public static double f(double x) {
+        return x * x * x - x - 2;
+    }
+
+    // Итерирующая функция phi(x), полученная из x = phi(x)
+    // Для x^3 - x - 2 = 0 берем phi(x) = cbrt(x + 2)
+    public static double phi(double x) {
+        return Math.cbrt(x + 2);
+    }
+
+    // Метод простых итераций
+    public static double simpleIteration(double a, double b, double eps, double x0, int maxIter) {
+        double x = x0;
+        int iter = 0;
+
+        while (iter < maxIter) {
+            double xNext = phi(x);
+
+            System.out.printf("Итерация %d: x = %.8f%n", iter + 1, xNext);
+
+            if (Math.abs(xNext - x) < eps) {
+                System.out.println("Достигнута заданная точность.");
+                return xNext;
+            }
+
+            x = xNext;
+            iter++;
+        }
+
+        System.out.println("Достигнуто максимальное число итераций.");
+        return x;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Введите начало отрезка a: ");
+        double a = scanner.nextDouble();
+
+        System.out.print("Введите конец отрезка b: ");
+        double b = scanner.nextDouble();
+
+        System.out.print("Введите точность eps: ");
+        double eps = scanner.nextDouble();
+
+        System.out.print("Введите начальное приближение x0: ");
+        double x0 = scanner.nextDouble();
+
+        System.out.print("Введите максимальное число итераций n: ");
+        int maxIter = scanner.nextInt();
+
+        // Проверка, что корень на отрезке (знаки функции разные)
+        if (f(a) * f(b) > 0) {
+            System.out.println("На концах отрезка функция имеет одинаковые знаки — корень не гарантирован.");
+            scanner.close();
+            return;
+        }
+
+        System.out.println("\nЗапуск метода простых итераций:");
+        double root = simpleIteration(a, b, eps, x0, maxIter);
+
+        System.out.printf("\nНайденный корень: %.6f%n", root);
+        System.out.printf("Проверка: f(root) = %.8f%n", f(root));
+
+        scanner.close();
+    }
+}
